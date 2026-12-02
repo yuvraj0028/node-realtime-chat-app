@@ -1,0 +1,29 @@
+
+name: Realtime Chat CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  all-service-ci:
+    uses: thaitruong06/NT548-config-repo/.github/workflows/service-ci.yml@main
+
+    with:
+      service: realtime-chat
+      config_repo: thaitruong06/NT548-config-repo
+      context: .
+      dockerfile: Dockerfile
+      port: 3000
+      health_path: /
+      smoke_test: true
+      deploy: true
+
+    secrets:
+      CONFIG_REPO_TOKEN: ${{ secrets.CONFIG_REPO_TOKEN }}
